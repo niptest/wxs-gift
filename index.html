@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artistic. — Wake Me Up</title>
+<title>WxS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -89,8 +89,8 @@
   .scroll .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;border-radius:2px;background:var(--ink);transform:translateX(-50%);animation:wheel 1.6s ease-in-out infinite}
   @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}80%,100%{opacity:0;transform:translate(-50%,12px)}}
 
-  /* ===== ABOUT + GALERI ===== */
-  .about{position:relative;z-index:10;background:var(--green-dark);padding:10vh 6vw 14vh;margin-top:-26vh}
+ /* ===== ABOUT + GALERI ===== */
+  .about{position:relative;overflow-x:clip;z-index:10;background:var(--green-dark);padding:10vh 6vw 14vh;margin-top:-26vh}
   .about::before{content:"";position:absolute;left:0;right:0;top:-26vh;height:26vh;background:linear-gradient(to bottom,transparent,var(--green-dark));pointer-events:none}
   .about::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse at 85% 20%,rgba(255,43,214,.16),transparent 50%),radial-gradient(ellipse at 10% 85%,rgba(25,240,255,.13),transparent 50%),
@@ -102,20 +102,35 @@
   .about h2 em{font-weight:400;font-style:italic;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin-left:.15em}
   .about .lead{max-width:34ch;font-weight:300;line-height:1.6;opacity:.85;margin-bottom:9vh}
 
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,5vw,80px);max-width:1200px;margin:0 auto}
-  .card{--r:-3deg;position:relative;aspect-ratio:4/5;cursor:pointer;opacity:0;transform:translateY(70px) rotate(0deg);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
-  .card:nth-child(2){--r:2.5deg;margin-top:9vh;transition-delay:.15s}
+   .grid{display:grid;grid-template-columns:1fr;gap:clamp(48px,9vh,100px);max-width:1100px;margin:0 auto}
+  .card{--r:-3deg;position:relative;width:100%;opacity:0;transform:translateY(70px) rotate(0deg);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .card:nth-child(even){--r:2deg;transition-delay:.15s}
+  .card.wide{aspect-ratio:13/9}                         /* foto 1: lebar seperti balok */
+  .card.portrait{aspect-ratio:4/5;width:min(100%,520px);margin-inline:auto}   /* foto 2: potret */
+  .frame{z-index:1}
+  /* orbit di SEKELILING bingkai (di luar foto, di belakang bingkai) */
+  .ring{position:absolute;z-index:0;pointer-events:none;overflow:visible}
+  .ring ellipse{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}
+  .ring.c ellipse{stroke:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+  .ring.p ellipse{stroke:var(--pink);stroke-dasharray:8 10;filter:drop-shadow(0 0 6px var(--pink));animation:dash 2.4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-72}}
+  .card.wide .ring.c{left:-7%;top:-38%;width:114%;height:176%;transform:rotate(-3deg)}
+  .card.wide .ring.p{left:-3%;top:-24%;width:106%;height:148%;transform:rotate(4deg)}
+  .card.portrait .ring.c{left:-34%;top:6%;width:168%;height:54%;transform:rotate(-12deg)}
+  .card.portrait .ring.p{left:-20%;top:-6%;width:140%;height:112%;transform:rotate(7deg)}
   .card.in{opacity:1;transform:rotate(var(--r))}
   .card.in:hover{transform:rotate(0deg) scale(1.02)}
   .frame{position:absolute;inset:0;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid var(--cyan);box-shadow:0 0 22px rgba(25,240,255,.35),0 30px 60px rgba(0,0,0,.5)}
-  .card:nth-child(2) .frame{border-color:var(--pink);box-shadow:0 0 22px rgba(255,43,214,.4),0 30px 60px rgba(0,0,0,.5)}
+  .card:nth-child(even) .frame{border-color:var(--pink);box-shadow:0 0 22px rgba(255,43,214,.4),0 30px 60px rgba(0,0,0,.5)}
   .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .card::before{content:"";position:absolute;z-index:3;top:-16px;right:12%;width:90px;height:26px;background:rgba(220,225,220,.6);transform:rotate(38deg)}
-  .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;opacity:.75;text-align:center;padding:20px;border:1px dashed rgba(255,255,255,.4);margin:14px}
-  .ph span{font-size:42px;line-height:1;font-weight:300}
-  .card.has-img .ph{display:none}
   .card figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 20px;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:14px;z-index:2}
-  .card input{display:none}
+  .card figcaption{padding-right:160px}
+  /* tombol download */
+  .dl{position:absolute;right:16px;bottom:16px;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(8,6,22,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--cyan);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 0 14px rgba(25,240,255,.3);transition:.25s}
+  .dl:hover{background:var(--cyan);color:var(--green-dark);box-shadow:0 0 24px var(--cyan)}
+  .card:nth-child(even) .dl{border-color:var(--pink);box-shadow:0 0 14px rgba(255,43,214,.35)}
+  .card:nth-child(even) .dl:hover{background:var(--pink);color:#fff;box-shadow:0 0 24px var(--pink)}
 
   footer{padding:6vh 6vw;font-size:13px;opacity:.65;display:flex;justify-content:space-between;background:var(--green-dark)}
 
@@ -127,11 +142,16 @@
     .tw.wake{left:4vw;top:9vh;font-size:21vw}
     .tw.me{right:6vw;top:3vh;font-size:19vw}
     .tw.up{right:4vw;top:17vh;font-size:19vw}
-    .layer-fg{height:80vh}
+    .layer-fg{height:72vh;bottom:0}
     .grid{grid-template-columns:1fr}
-    .card:nth-child(2){margin-top:0}
+    .card:nth-child(even){margin-top:0}
+        .card.wide{aspect-ratio:16/10}
+    .card.portrait .ring.c{left:-14%;width:128%}
+    .card.portrait .ring.p{left:-8%;width:116%}
+    .card figcaption{padding-right:22px;padding-bottom:64px}
   }
-  @media (prefers-reduced-motion:reduce){.scroll .mouse::after{animation:none}}
+  
+  @media (prefers-reduced-motion:reduce){.scroll .mouse::after,.ring.p ellipse{animation:none}}
 </style>
 </head>
 <body>
@@ -183,7 +203,7 @@
     <svg class="deco spark c" data-speed="40"><use href="#spark"/></svg>
 
     <div class="deco copy" data-speed="70">
-      <div class="idx"><i></i>01 / 03</div>
+      <div class="idx"><i></i>WXS</div>
       <h1>Small keepsake to celebrate each of you</h1>
       <p>your performances, and the happiness you share with everyone.</p>
       <a class="btn" href="#about">Explore More <span>→</span></a>
@@ -201,31 +221,13 @@
 <!-- ============ ABOUT + GALERI ============ -->
 <section class="about" id="about">
   <div class="eyebrow">WXS <i></i></div>
-  <h2>君の歌いたかった <em>物は</em></h2>
-  <p class="lead">どうしたんだい？</p>
+  <h2>幕が上がる、<em>その瞬間まで。</em></h2>
+  <p class="lead">君の歌いたかった物はどうしたんだい？</p>
 
-  <div class="grid" id="works">
-    <!-- ganti dengan foto kamu: gallery-1.jpg & gallery-2.jpg -->
-    <figure class="card">
-      <div class="frame">
-        <img src="gallery-1.jpg" alt="Foto 1">
-        <div class="ph"><span>＋</span>Taruh foto di sini<br><small>gallery-1.jpg (atau klik untuk preview)</small></div>
-        <figcaption>Judul foto pertama</figcaption>
-      </div>
-      <input type="file" accept="image/*">
-    </figure>
-    <figure class="card">
-      <div class="frame">
-        <img src="gallery-2.jpg" alt="Foto 2">
-        <div class="ph"><span>＋</span>Taruh foto di sini<br><small>gallery-2.jpg (atau klik untuk preview)</small></div>
-        <figcaption>Judul foto kedua</figcaption>
-      </div>
-      <input type="file" accept="image/*">
-    </figure>
-  </div>
+  <!-- kartu galeri dibuat otomatis oleh JS dari daftar PHOTOS (lihat bagian script di bawah) -->
+  <div class="grid" id="works"></div>
 </section>
 
-<footer id="contact"><span>© Artistic. — hello@artistic.studio</span><span>Always Forever</span></footer>
 
 <script>
 (() => {
@@ -252,6 +254,26 @@
     });
     return out + '</svg>';
   }
+    /* foto contoh potret (4:5) untuk galeri — otomatis dipakai kalau src kosong */
+  function makePhoto(seed, pal, glow, W = 800, H = 1000){
+    let s = seed, r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const k = H / 1000;
+    let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>`
+      + `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".5" stop-color="${pal[1]}"/><stop offset=".82" stop-color="${pal[2]}"/><stop offset="1" stop-color="${pal[3]}"/></linearGradient>`
+      + `<radialGradient id="m"><stop offset="0" stop-color="${glow}" stop-opacity=".9"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>`
+      + `<rect width="${W}" height="${H}" fill="url(#g)"/><circle cx="${(W*.35+r()*W*.3)|0}" cy="${H*.43|0}" r="${260*k|0}" fill="url(#m)"/><circle cx="${W/2|0}" cy="${H*.43|0}" r="${90*k|0}" fill="${glow}" opacity=".5"/>`;
+    [[.5,'#140a33'],[.8,'#0d0624'],[1.1,'#060314']].forEach(([h,col],layer)=>{
+      let x = -30;
+      while (x < W + 30){
+        const w = (46 + r()*80) * Math.max(k, .7), bh = (160 + r()*480) * h * k;
+        out += `<rect x="${x|0}" y="${(H-bh)|0}" width="${w|0}" height="${bh|0}" fill="${col}"/>`;
+        if (layer > 0) for (let i=0;i<16;i++)
+          out += `<rect x="${(x+5+r()*(w-14))|0}" y="${(H-bh+10+r()*(bh-20))|0}" width="4" height="7" fill="${r()>.5?'#19f0ff':'#ff2bd6'}" opacity="${(.3+r()*.6).toFixed(2)}"/>`;
+        x += w + 3 + r()*10;
+      }
+    });
+    return out + '</svg>';
+  }
   const fallbacks = {
     bg: svg(makeCity()),
     fg: svg('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><path d="M300 150c90 0 150 70 150 170 0 80-40 140-80 170 80 30 170 90 190 410H40c20-320 110-380 190-410-40-30-80-90-80-170 0-100 60-170 150-170z" fill="#c9302a"/><circle cx="300" cy="300" r="120" fill="#f4d4c0"/><path d="M170 300c0-120 70-170 130-170s130 50 130 170c-30-70-80-100-130-100s-100 30-130 100z" fill="#2a1a1a"/><text x="300" y="640" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#fff" opacity=".85">ganti character.png</text></svg>')
@@ -260,18 +282,47 @@
     img.addEventListener('error', () => { img.onerror = null; img.src = fallbacks[img.dataset.fallback]; }, { once:true });
   });
 
-  /* ---------- kartu galeri ---------- */
-  document.querySelectorAll('.card').forEach(card => {
-    const img = card.querySelector('img'), input = card.querySelector('input');
-    const ok = () => card.classList.add('has-img');
-    if (img.complete && img.naturalWidth) ok();
-    img.addEventListener('load', ok);
-    img.addEventListener('error', () => { img.style.display = 'none'; });
-    card.addEventListener('click', () => input.click());
-    input.addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      img.style.display = ''; img.src = URL.createObjectURL(f); ok();
+   /* ---------- galeri foto ---------- */
+  const PHOTOS = [
+    { title:'WxS Team', file:'wxs-team', src:'assets/wxsbg.png', type:'wide' },
+    { title:'Emu Otori',  file:'emu',  src:'assets/emubg.png', type:'portrait'}
+  ];
+  const wideSample = svg(makePhoto(21, ['#0a0626','#2a0f6b','#1b9fd1','#19f0ff'], '#7df9ff', 1680, 1207));
+  const portraitSample = svg(makePhoto(5, ['#12062e','#5a1170','#d1248f','#ff8a5c'], '#ffb3e6', 800, 1000));
+  const RINGS ='<svg class="ring c" viewBox="0 0 400 140" preserveAspectRatio="none"><ellipse cx="200" cy="70" rx="198" ry="68"/></svg>'
+              + '<svg class="ring p" viewBox="0 0 400 140" preserveAspectRatio="none"><ellipse cx="200" cy="70" rx="198" ry="68"/></svg>';
+  const extOf = src => {
+    const m = /^data:image\/(\w+)/.exec(src) || /\.(\w{2,4})(?:[?#]|$)/.exec(src);
+    return m ? '.' + m[1] : '.jpg';
+  };
+  const grid = document.getElementById('works');
+  PHOTOS.forEach((p, i) => {
+    const portrait = p.type === 'portrait';
+    const sample = portrait ? portraitSample : wideSample;
+    const src = p.src || sample;
+    const name = p.file || 'foto-' + (i + 1);
+    const fig = document.createElement('figure'); fig.className = 'card ' + (portrait ? 'portrait' : 'wide');
+    const frame = document.createElement('div'); frame.className = 'frame';
+    const img = new Image(); img.alt = p.title; img.loading = 'lazy'; img.src = src;
+    const cap = document.createElement('figcaption'); cap.textContent = p.title;
+    const dl = document.createElement('a'); dl.className = 'dl'; dl.textContent = '⬇ Download';
+    dl.href = src; dl.download = name + extOf(src);
+    // kalau file foto tidak ditemukan, pakai foto contoh
+    img.addEventListener('error', () => { img.src = sample; dl.href = sample; dl.download = name + '.svg'; }, { once:true });
+    // URL dari domain lain: atribut download diabaikan browser, jadi ambil lewat fetch
+    dl.addEventListener('click', async e => {
+      const href = dl.href;
+      if (!/^https?:/.test(href) || new URL(href).origin === location.origin) return;
+      e.preventDefault();
+      try {
+        const blob = await (await fetch(href)).blob(), u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = dl.download; a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+      } catch { window.open(href, '_blank'); }
     });
+    frame.append(img, cap, dl); fig.append(frame);
+    fig.insertAdjacentHTML('afterbegin', RINGS);   // orbit di sekeliling bingkai (di luar foto)
+    grid.append(fig);
   });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold:.2 });
   document.querySelectorAll('.card').forEach(c => io.observe(c));
