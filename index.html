@@ -284,8 +284,8 @@
 
    /* ---------- galeri foto ---------- */
   const PHOTOS = [
-    { title:'WxS Team', file:'wxs-team', src:'assets/wxsbg.png', type:'wide' },
-    { title:'Emu Otori',  file:'emu',  src:'assets/emubg.png', type:'portrait'}
+    { title:'WxS Team', file:'wxs-team',thumb:'assets/wxsbgshow.jpg', src:'assets/wxsbg.png', type:'wide' },
+    { title:'Emu Otori',  file:'emu', thumb:'assets/wxsbgshow.jpg', src:'assets/emubg.png', type:'portrait'}
   ];
   const wideSample = svg(makePhoto(21, ['#0a0626','#2a0f6b','#1b9fd1','#19f0ff'], '#7df9ff', 1680, 1207));
   const portraitSample = svg(makePhoto(5, ['#12062e','#5a1170','#d1248f','#ff8a5c'], '#ffb3e6', 800, 1000));
@@ -299,16 +299,21 @@
   PHOTOS.forEach((p, i) => {
     const portrait = p.type === 'portrait';
     const sample = portrait ? portraitSample : wideSample;
-    const src = p.src || sample;
+    const src = p.src || p.thumb || sample;      // file HD untuk download
+    const shown = p.thumb || p.src || sample;    // file kecil untuk tampilan
     const name = p.file || 'foto-' + (i + 1);
     const fig = document.createElement('figure'); fig.className = 'card ' + (portrait ? 'portrait' : 'wide');
     const frame = document.createElement('div'); frame.className = 'frame';
-    const img = new Image(); img.alt = p.title; img.loading = 'lazy'; img.src = src;
+    const img = new Image(); img.alt = p.title; img.loading = 'lazy'; img.decoding = 'async'; img.src = shown;
     const cap = document.createElement('figcaption'); cap.textContent = p.title;
     const dl = document.createElement('a'); dl.className = 'dl'; dl.textContent = '⬇ Download';
     dl.href = src; dl.download = name + extOf(src);
     // kalau file foto tidak ditemukan, pakai foto contoh
-    img.addEventListener('error', () => { img.src = sample; dl.href = sample; dl.download = name + '.svg'; }, { once:true });
+    img.addEventListener('error', () => {
+      // thumb gagal dimuat tapi HD ada → tampilkan HD; kalau tidak ada sama sekali → foto contoh
+      if (shown !== src) { img.src = src; img.addEventListener('error', () => { img.src = sample; dl.href = sample; dl.download = name + '.svg'; }, { once:true }); }
+      else { img.src = sample; dl.href = sample; dl.download = name + '.svg'; }
+    }, { once:true });
     // URL dari domain lain: atribut download diabaikan browser, jadi ambil lewat fetch
     dl.addEventListener('click', async e => {
       const href = dl.href;
