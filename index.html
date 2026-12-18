@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WxS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Outfit:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --green:#1a1145;       /* ungu malam (nama var dipertahankan) */
@@ -57,9 +57,10 @@
   .title{position:absolute;inset:0;z-index:3;pointer-events:none;filter:url(#rough)}
   .tw{position:absolute;display:flex;font-family:'Permanent Marker','Arial Black',sans-serif;color:var(--chalk);line-height:.9;white-space:nowrap}
   .tw .ch{display:inline-block;will-change:transform,opacity;text-shadow:4px 3px 0 rgba(255,43,214,.7),-3px -2px 0 rgba(25,240,255,.55),0 0 34px rgba(120,140,255,.45)}
-  .tw.wake{left:9vw;top:7vh;font-size:clamp(90px,15vw,260px);transform:rotate(-7deg) scaleY(1.2);transform-origin:left top}
-  .tw.me{right:11vw;top:1vh;font-size:clamp(80px,13.5vw,230px);transform:rotate(-5deg) scaleY(1.2);transform-origin:right top}
-  .tw.up{right:6vw;top:21vh;font-size:clamp(80px,13.5vw,230px);transform:rotate(-8deg) scaleY(1.2);transform-origin:right top}
+  /* WONDERLANDS (atas, lebar) — x — SHOWTIME (bawah, kanan) */
+  .tw.wonder{left:5vw;top:12vh;font-size:clamp(46px,10vw,190px);transform:rotate(-4deg) scaleY(1.2);transform-origin:left top}
+  .tw.ex{left:29vw;top:33vh;font-size:clamp(40px,8vw,150px);color:var(--cyan);transform:rotate(-10deg) scaleY(1.15);transform-origin:left top}
+  .tw.show{right:3vw;top:38vh;font-size:clamp(34px,6.3vw,130px);transform:rotate(-5deg) scaleY(1.2);transform-origin:right top}
 
   /* Layer 3 — objek (PNG transparan) */
   .layer-fg{position:absolute;left:50%;bottom:-3vh;width:100%;height:98vh;display:flex;justify-content:center;align-items:flex-end;transform:translateX(-50%);z-index:4;will-change:transform,opacity,filter}
@@ -72,17 +73,63 @@
   .copy .idx i{display:block;width:32px;height:1px;background:var(--ink)}
   .copy h1{font-size:clamp(20px,2vw,30px);font-weight:500;line-height:1.25;margin-bottom:14px}
   .copy p{font-size:clamp(14px,1.1vw,17px);font-weight:300;line-height:1.55;opacity:.85;margin-bottom:28px}
-  .tag{right:6vw;bottom:36vh;text-align:right;text-transform:uppercase;font-size:clamp(13px,1.3vw,20px);line-height:1.4;font-weight:300}
-  .tag em{display:block;font-weight:700;font-style:italic}
-  .dots{right:3.2vw;top:37vh;height:23vh;width:14px;border-left:1px solid var(--ink);margin-left:6px}
-  .dots i{position:absolute;left:-7px;width:13px;height:13px;border:1px solid var(--ink);border-radius:50%;background:var(--green)}
-  .dots i:nth-child(1){top:0}.dots i:nth-child(2){top:28%}.dots i:nth-child(3){top:50%}.dots i:nth-child(4){top:72%}
-  .badge{right:5vw;bottom:15vh;width:190px;height:72px;border:1px solid rgba(255,255,255,.6);border-radius:999px;display:flex;align-items:center;gap:12px;padding:0 20px;transform:rotate(-17deg);font-size:12px;font-weight:600;text-transform:uppercase;line-height:1.2}
-  .badge b{margin-left:auto;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#fff 28%,transparent 31%),repeating-conic-gradient(rgba(255,255,255,.9) 0 3deg,transparent 3deg 9deg)}
+    /* ===== LIRIK LAGU — chaotic cyberpunk (menggantikan badge "Always Forever") ===== */
+  .lyric{right:5vw;bottom:11vh;max-width:min(46vw,540px);font-family:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}
+  .ly-card{position:relative;padding:28px 30px 18px 26px;text-align:right;transform:rotate(-5deg);transform-origin:right bottom;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(135deg,rgba(8,6,22,.8),rgba(70,14,95,.55));
+    border:1px solid var(--cyan);
+    box-shadow:7px 7px 0 rgba(255,43,214,.7),-3px -3px 0 rgba(25,240,255,.35),0 0 34px rgba(25,240,255,.3);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    animation:flick 6s steps(1) infinite,jit 6s steps(1) infinite}
+  @keyframes flick{0%,93%,96%,100%{opacity:1}94%{opacity:.5}95%{opacity:.9}97%{opacity:.7}}
+  @keyframes jit{0%,92%,100%{translate:0 0}93%{translate:-6px 2px}94%{translate:5px -2px}95%{translate:-2px 0}97%{translate:3px 1px}}
+
+    /* siku bracket HUD */
+  .ly-card::before,.ly-card::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none}
+  .ly-card::before{left:-10px;top:-10px;border-top:3px solid var(--pink);border-left:3px solid var(--pink);filter:drop-shadow(0 0 5px var(--pink))}
+  .ly-card::after{left:-10px;bottom:-10px;border-bottom:3px solid var(--cyan);border-left:3px solid var(--cyan);filter:drop-shadow(0 0 5px var(--cyan))}
+  /* chip equalizer yang menempel di tepi atas */
+  .eq{position:absolute;left:22px;top:-14px;display:inline-flex;align-items:flex-end;gap:3px;height:26px;padding:5px 9px;background:var(--green-dark);border:1px solid var(--pink);box-shadow:0 0 10px rgba(255,43,214,.5)}
+  .eq b{display:block;width:3px;height:100%;background:var(--cyan);border-radius:1px;transform-origin:bottom;animation:eq .9s ease-in-out infinite;box-shadow:0 0 6px var(--cyan)}
+  .eq b:nth-child(2){animation-delay:-.3s;background:var(--pink);box-shadow:0 0 6px var(--pink)}
+  .eq b:nth-child(3){animation-delay:-.6s}
+  .eq b:nth-child(4){animation-delay:-.15s;background:var(--pink);box-shadow:0 0 6px var(--pink)}
+  .eq b:nth-child(5){animation-delay:-.45s}
+  @keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+  .ly-tape{position:absolute;right:-22px;top:-8px;width:78px;height:18px;transform:rotate(30deg);pointer-events:none;
+    background:repeating-linear-gradient(-45deg,var(--pink) 0 6px,#12062e 6px 12px);box-shadow:0 0 12px rgba(255,43,214,.7)}
+
+  /* baris lirik: sapuan karaoke + glitch RGB-split */
+  .ly-line{position:relative;display:block;margin:0;white-space:nowrap;font-weight:900;line-height:1.15}
+  .ly-line.l1{font-size:clamp(26px,3.6vw,56px);transform:skewX(-9deg)}
+  .ly-line.l2{font-size:clamp(20px,2.7vw,42px);margin-top:.12em;transform:translateX(-18px) skewX(-9deg)}
+  .ly-line span{display:inline-block;
+    background:linear-gradient(90deg,var(--cyan) 0 50%,rgba(238,240,255,.4) 50% 100%);background-size:200% 100%;background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 14px rgba(25,240,255,.5));
+    animation:sing1 8s linear infinite}
+  .ly-line.l2 span{animation-name:sing2}
+  @keyframes sing1{0%{background-position:100% 0}38%,92%{background-position:0 0}100%{background-position:100% 0}}
+  @keyframes sing2{0%,40%{background-position:100% 0}84%,92%{background-position:0 0}100%{background-position:100% 0}}
+  /* salinan teks cyan & pink yang "tersobek" sesaat */
+  .ly-line::before,.ly-line::after{content:attr(data-text);position:absolute;inset:0;text-align:right;pointer-events:none;
+    clip-path:inset(0 0 100% 0);animation:gA 5s steps(1) infinite}
+  .ly-line::before{color:var(--cyan);-webkit-text-fill-color:var(--cyan);mix-blend-mode:screen}
+  .ly-line::after{color:var(--pink);-webkit-text-fill-color:var(--pink);mix-blend-mode:screen;animation-name:gB}
+  .ly-line.l2::before,.ly-line.l2::after{animation-delay:-2.4s}
+  @keyframes gA{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(10% 0 62% 0);translate:-7px 0}91%{clip-path:inset(55% 0 15% 0);translate:6px 0}93%{clip-path:inset(30% 0 42% 0);translate:-4px 0}95%{clip-path:inset(0 0 100% 0)}}
+  @keyframes gB{0%,89%,100%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(40% 0 35% 0);translate:7px 0}92%{clip-path:inset(8% 0 70% 0);translate:-6px 0}94%{clip-path:inset(65% 0 8% 0);translate:4px 0}96%{clip-path:inset(0 0 100% 0)}}
+
+  /* progress bar bergaya digital (loncat per langkah) */
+  .ly-bar{margin-top:clamp(10px,2vh,18px);height:5px;overflow:hidden;border:1px solid rgba(255,255,255,.25);
+    background:repeating-linear-gradient(-45deg,rgba(255,255,255,.2) 0 4px,transparent 4px 8px)}
+  .ly-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 8px var(--pink);transform-origin:left;animation:prog 8s steps(24) infinite}
+  @keyframes prog{0%{transform:scaleX(0)}92%,100%{transform:scaleX(1)}}
   .spark{width:26px;height:26px;color:var(--ink)}
   .spark.a{left:6.5vw;top:36vh}
   .spark.b{left:21vw;bottom:9vh;width:44px;height:44px}
-  .spark.c{right:21vw;bottom:19vh;width:22px;height:22px}
+  .spark.c{right:40vw;bottom:9vh;width:22px;height:22px}
+
 
   .scroll{left:50%;bottom:3vh;transform:translateX(-50%);text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;z-index:8}
   .scroll .mouse{display:block;margin:0 auto 6px;width:24px;height:38px;border:1.5px solid var(--ink);border-radius:14px;position:relative}
@@ -97,7 +144,17 @@
                repeating-linear-gradient(0deg,rgba(25,240,255,.05) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(255,43,214,.04) 0 1px,transparent 1px 48px)}
   .about>*{position:relative;z-index:1}
   .eyebrow{display:flex;align-items:center;gap:16px;font-size:14px;margin-bottom:16px}
+  .eyebrow{flex-wrap:wrap;row-gap:10px}
   .eyebrow i{display:block;width:44px;height:1px;background:var(--ink)}
+    /* tombol Instagram */
+  .ig{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink);border:1px solid transparent;
+    background:linear-gradient(var(--green-dark),var(--green-dark)) padding-box,linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) border-box;
+    box-shadow:0 0 14px rgba(214,41,118,.35);transition:transform .25s,box-shadow .25s,background .25s}
+  .ig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+  .ig svg .dot{fill:currentColor;stroke:none}
+  .ig:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(214,41,118,.7);
+    background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) border-box}
+  .ig:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   .about h2{font-size:clamp(44px,6vw,84px);font-weight:700;line-height:1;margin-bottom:20px}
   .about h2 em{font-weight:400;font-style:italic;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin-left:.15em}
   .about .lead{max-width:34ch;font-weight:300;line-height:1.6;opacity:.85;margin-bottom:9vh}
@@ -137,21 +194,21 @@
   @media (max-width:800px){
     .links{display:none}
     .nav{grid-template-columns:1fr auto}
-    .tag,.dots,.badge,.orbit{display:none}
+    .lyric,.orbit{display:none}
     .copy{max-width:80vw;bottom:14vh}
     .tw.wake{left:4vw;top:9vh;font-size:21vw}
     .tw.me{right:6vw;top:3vh;font-size:19vw}
     .tw.up{right:4vw;top:17vh;font-size:19vw}
     .layer-fg{height:72vh;bottom:0}
-    .grid{grid-template-columns:1fr}
-    .card:nth-child(even){margin-top:0}
-        .card.wide{aspect-ratio:16/10}
+    .card.wide{aspect-ratio:16/10}
     .card.portrait .ring.c{left:-14%;width:128%}
     .card.portrait .ring.p{left:-8%;width:116%}
     .card figcaption{padding-right:22px;padding-bottom:64px}
   }
-  
-  @media (prefers-reduced-motion:reduce){.scroll .mouse::after,.ring.p ellipse{animation:none}}
+  @media (prefers-reduced-motion:reduce){
+    .scroll .mouse::after,.ring.p ellipse,.eq b,.ly-card,.ly-line span,.ly-line::before,.ly-line::after,.ly-bar i{animation:none}
+    .ly-line span{background-position:0 0}   /* lirik tampil penuh tanpa animasi */
+  }
 </style>
 </head>
 <body>
@@ -187,9 +244,9 @@
 
     <!-- LAYER 2: TEKS (posisi di atas) -->
     <div class="title" aria-label="WONDERLANDS X SHOWTIME">
-      <div class="tw wake" data-text="WONDERLANDS"></div>
-      <div class="tw me" data-text="X"></div>
-      <div class="tw up" data-text="SHOWTIME"></div>
+      <div class="tw wonder" data-text="WONDERLANDS"></div>
+      <div class="tw ex" data-text="X"></div>
+      <div class="tw show" data-text="SHOWTIME"></div>
     </div>
 
     <!-- LAYER 3: OBJEK (PNG transparan) -->
@@ -209,9 +266,15 @@
       <a class="btn" href="#about">Explore More <span>→</span></a>
     </div>
 
-    <div class="deco tag" data-speed="-70">That makes<br>you feel<em>Unique</em></div>
-    <div class="deco dots" data-speed="-30"><i></i><i></i><i></i><i></i></div>
-    <div class="deco badge" data-speed="50">ふざけるな<br>バイバイバズメロディ</div>
+    <div class="deco lyric" data-speed="-70" lang="ja" aria-label="Lirik: ふざけるな, バイバイバズメロディ">
+      <div class="ly-card">
+        <span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+        <i class="ly-tape" aria-hidden="true"></i>
+        <p class="ly-line l1" data-text="ふざけるな"><span>ふざけるな</span></p>
+        <p class="ly-line l2" data-text="バイバイバズメロディ"><span>バイバイバズメロディ</span></p>
+        <div class="ly-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
 
     <div class="deco scroll" id="hint"><span class="mouse"></span>Scroll down</div>
     <div class="grain"></div>
@@ -220,11 +283,17 @@
 
 <!-- ============ ABOUT + GALERI ============ -->
 <section class="about" id="about">
-  <div class="eyebrow">WXS <i></i></div>
+   <div class="eyebrow">
+    WXS Gallery Art by :
+    <a class="ig" href="https://www.instagram.com/pineapplee.chan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pineapplee.chan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1.1"/></svg>
+      @pineapplee.chan
+    </a>
+    <i></i>
+  </div>
   <h2>幕が上がる、<em>その瞬間まで。</em></h2>
   <p class="lead">君の歌いたかった物はどうしたんだい？</p>
 
-  <!-- kartu galeri dibuat otomatis oleh JS dari daftar PHOTOS (lihat bagian script di bawah) -->
   <div class="grid" id="works"></div>
 </section>
 
@@ -279,7 +348,10 @@
     fg: svg('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><path d="M300 150c90 0 150 70 150 170 0 80-40 140-80 170 80 30 170 90 190 410H40c20-320 110-380 190-410-40-30-80-90-80-170 0-100 60-170 150-170z" fill="#c9302a"/><circle cx="300" cy="300" r="120" fill="#f4d4c0"/><path d="M170 300c0-120 70-170 130-170s130 50 130 170c-30-70-80-100-130-100s-100 30-130 100z" fill="#2a1a1a"/><text x="300" y="640" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#fff" opacity=".85">ganti character.png</text></svg>')
   };
   document.querySelectorAll('img[data-fallback]').forEach(img => {
-    img.addEventListener('error', () => { img.onerror = null; img.src = fallbacks[img.dataset.fallback]; }, { once:true });
+   const useFallback = () => { img.src = fallbacks[img.dataset.fallback]; };
+    img.addEventListener('error', useFallback, { once:true });
+    // gambar yang sudah gagal dimuat sebelum script ini jalan (event error terlewat)
+    if (img.complete && img.naturalWidth === 0) useFallback();
   });
 
    /* ---------- galeri foto ---------- */
@@ -382,7 +454,7 @@
     // dekor
     decos.forEach(d => {
       const s = +d.dataset.speed || 0;
-      d.style.transform = (d.classList.contains('scroll') ? 'translateX(-50%) ' : '') + (d.classList.contains('badge') ? 'rotate(-17deg) ' : '') + `translateY(${s*p}px)`;
+      d.style.transform = (d.classList.contains('scroll') ? 'translateX(-50%) ' : '') + `translateY(${s*p}px)`;
       d.style.opacity = 1 - clamp(p*1.4);
     });
     orbits.forEach((o,i) => { o.style.transform = `${orbitBase[i]} scale(${1 + p*.3})`; o.style.opacity = 1 - clamp(p*1.4); });
