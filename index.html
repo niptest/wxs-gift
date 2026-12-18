@@ -194,11 +194,19 @@
   @media (max-width:800px){
     .links{display:none}
     .nav{grid-template-columns:1fr auto}
-    .lyric,.orbit{display:none}
-    .copy{max-width:80vw;bottom:14vh}
-    .tw.wake{left:4vw;top:9vh;font-size:21vw}
-    .tw.me{right:6vw;top:3vh;font-size:19vw}
-    .tw.up{right:4vw;top:17vh;font-size:19vw}
+    .orbit{display:none}
+    /* lirik versi HP: lebih kecil, di bagian bawah (menggantikan petunjuk scroll) */
+    .scroll{display:none}
+    .lyric{right:5vw;bottom:3svh;max-width:88vw}
+    .ly-card{padding:22px 20px 12px 16px;transform:rotate(-4deg);background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(135deg,rgba(8,6,22,.92),rgba(50,12,75,.88));box-shadow:5px 5px 0 rgba(255,43,214,.7),-2px -2px 0 rgba(25,240,255,.35),0 0 24px rgba(25,240,255,.3)}
+    .ly-line.l1{font-size:clamp(20px,6.6vw,36px)}
+    .ly-line.l2{font-size:clamp(15px,5.1vw,28px);transform:translateX(-10px) skewX(-9deg)}
+    .ly-tape{width:56px;height:14px;right:-14px}
+    .eq{left:14px;height:22px;padding:4px 7px}
+    .copy{max-width:80vw;bottom:22svh}
+    .tw.wonder{left:3vw;top:max(11vh,78px);font-size:10.6vw}
+    .tw.ex{left:6vw;top:23vh;font-size:12vw}
+    .tw.show{right:4vw;top:25vh;font-size:15vw}
     .layer-fg{height:72vh;bottom:0}
     .card.wide{aspect-ratio:16/10}
     .card.portrait .ring.c{left:-14%;width:128%}
@@ -408,7 +416,7 @@
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const letters = [];
   document.querySelectorAll('.tw').forEach(w => {
-    const side = w.classList.contains('wake') ? -1 : 1;
+    const side = w.classList.contains('wonder') ? -1 : 1;
     [...w.dataset.text].forEach(c => {
       const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s);
       letters.push({ el:s, dx:side*(20+rnd()*60), dy:-(10+rnd()*60), rot:(rnd()-.5)*180, sc:.6+rnd()*.9 });
